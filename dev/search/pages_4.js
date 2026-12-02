@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['stm32lorawan_20library_0',['STM32LoRaWAN library',['../index.html',1,'']]]
+  ['error_20handling_0',['Error handling',['../index.html#autotoc_md3',1,'']]],
+  ['examples_1',['Examples',['../index.html#autotoc_md4',1,'']]]
 ];

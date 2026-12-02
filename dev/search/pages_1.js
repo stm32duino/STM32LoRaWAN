@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['differences_20to_20mkrwan_20api_0',['Differences to MKRWAN API',['../extensions.html',1,'']]]
+  ['behavior_0',['Blocking and asynchronous behavior',['../index.html#autotoc_md7',1,'']]],
+  ['blocking_20and_20asynchronous_20behavior_1',['Blocking and asynchronous behavior',['../index.html#autotoc_md7',1,'']]]
 ];

@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['library_0',['STM32LoRaWAN library',['../index.html',1,'']]]
+  ['core_20logging_0',['Core logging',['../index.html#autotoc_md2',1,'']]],
+  ['cycle_20limits_1',['Duty cycle limits',['../index.html#autotoc_md5',1,'']]]
 ];

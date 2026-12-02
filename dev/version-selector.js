@@ -1,28 +1,31 @@
 document.addEventListener("DOMContentLoaded", async () => {
+  // The site is served at <origin>/<Library>/<version>/<page>
   const path = window.location.pathname.split("/").filter(Boolean);
-  if (path.length < 2 || path[0] !== "STM32LoRaWAN") {
+  if (path.length < 2) {
     return;
   }
 
-  const siteRoot = `${window.location.origin}/STM32LoRaWAN/`;
-  let response;
+  const siteRoot = `${window.location.origin}/${path[0]}/`;
+  let versions;
   try {
-    response = await fetch(`${siteRoot}versions.json`);
+    const response = await fetch(`${siteRoot}versions.json`);
+    if (!response.ok) {
+      return;
+    }
+    versions = await response.json();
   } catch {
     return;
   }
-  if (!response.ok) {
+
+  const selector = document.getElementById("doc-version");
+  const selectorContainer = document.getElementById("doc-version-selector");
+  if (!selector || !selectorContainer) {
     return;
   }
 
-  const versions = await response.json();
-  const selector = document.getElementById("doc-version");
-  const selectorContainer = document.getElementById("doc-version-selector");
   const currentVersion = path[1];
-
   for (const entry of versions) {
-    const names = [entry.version, ...entry.aliases];
-    for (const name of names) {
+    for (const name of [entry.version, ...entry.aliases]) {
       const option = document.createElement("option");
       option.value = name;
       option.textContent = name === "latest" ? `latest (${entry.version})` : name;
